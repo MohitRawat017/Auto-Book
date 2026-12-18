@@ -1,6 +1,6 @@
-# Auto_Book
+# Auto-Book
 
-An autonomous book-writing pipeline powered by LLMs. Give it a topic, get back a fully formatted `.docx` book with chapters, images, a cover, and a table of contents.
+An autonomous book-writing pipeline powered by LLMs. Give it a topic, get back a fully formatted `.docx` book with chapters, images, a cover, and a table of contents. The Python package is `auto_book` and the CLI command is `auto-book`.
 
 ---
 
@@ -32,18 +32,22 @@ Assembler  →  book.md  +  book.docx
 
 ## Setup
 
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
 ```bash
-git clone <repo>
-cd Auto_Book
+git clone https://github.com/MohitRawat017/Auto-Book.git
+cd Auto-Book
 uv sync
 cp .env.example .env
 ```
 
 Edit `.env`:
-```
+```dotenv
 GROQ_API_KEY=your_groq_api_key
 KIE_API_KEY=your_kie_ai_api_key
 ```
+
+`KIE_API_KEY` is only needed when `images.generate_actual` is `true`; set it to `false` to use placeholder images without KIE credits.
 
 ---
 
@@ -83,7 +87,7 @@ python scripts/regenerate_images.py --output ./output/my_book --assemble-only
 ## Project Structure
 
 ```
-Auto_Book/
+Auto-Book/
 ├── auto_book/
 │   ├── __main__.py          # CLI entry point
 │   ├── config.py            # Settings + config loading
@@ -181,3 +185,12 @@ python -m auto_book --resume --output ./output/my_book
 | `pytrends` | Google Trends keywords |
 | `rich` | Terminal output |
 | `pydantic` | Data models |
+
+## Limitations
+
+- **External services required:** writing needs `GROQ_API_KEY`; real image generation needs `KIE_API_KEY`. Placeholder images work without KIE.
+- **Model IDs in `configs/*.yaml` can change:** Groq or KIE can retire the configured model names.
+- **Rate limits:** the default provider tier has daily token limits. A failed run can be resumed from the checkpoint with `--resume`.
+- **No automated tests:** this repository contains no test suite.
+- **Generated outputs are git-ignored:** `output/`, checkpoints, logs, and generated books are not committed.
+- **No license file:** add a license before distributing or relying on reuse rights.
